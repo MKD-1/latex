@@ -3,7 +3,7 @@
  * Date: Unknown
  * License: Unknown
  * Source: Unknown
- * Description: 线段树节点 Info 与懒标记 Tag 的示例。
+ * Description: 线段树节点Info与懒标记Tag的示例。根据实际情况修改。
  * Time: O(1).
  * Status: 未确认
  */
