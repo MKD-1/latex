@@ -13,3 +13,4 @@ prompt/
 content/tex/__pycache__
 content/tex/*.png
 tmp
+doc/paper
