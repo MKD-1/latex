@@ -3,10 +3,13 @@
  * Date: 2011-11-29
  * License: CC0
  * Source: folklore
- * Description: Calculates a valid assignment to boolean variables a, b, c,... to a 2-SAT problem,
+ * enDescription: Calculates a valid assignment to boolean variables a, b, c,... to a 2-SAT problem,
  * so that an expression of the type $(a||b)\&\&(!a||c)\&\&(d||!b)\&\&...$
  * becomes true, or reports that it is unsatisfiable.
  * Negated variables are represented by bit-inversions (\texttt{\tilde{}x}).
+ * Description: 为 2-SAT 问题中的布尔变量 a、b、c、… 求出一组合法赋值，使形如
+ * $(a||b)\&\&(!a||c)\&\&(d||!b)\&\&...$
+ * 的表达式为真，或报告该问题不可满足。变量的否定用按位取反 (\texttt{\tilde{}x}) 表示。
  * Usage:
  *  TwoSat ts(number of boolean variables);
  *  ts.either(0, \tilde3); // Var 0 is true or var 3 is false
@@ -32,7 +35,7 @@ struct TwoSat {
 		return N++;
 	}
 
-	void either(int f, int j) {
+  void either(int f, int j) { // ~i = -i - 1
 		f = max(2*f, -1-2*f);
 		j = max(2*j, -1-2*j);
 		gr[f].push_back(j^1);
@@ -53,25 +56,25 @@ struct TwoSat {
 		either(cur, ~li[1]);
 	}
 
-	vi val, comp, z; int time = 0;
-	int dfs(int i) {
-		int low = val[i] = ++time, x; z.push_back(i);
-		for(int e : gr[i]) if (!comp[e])
-			low = min(low, val[e] ?: dfs(e));
-		if (low == val[i]) do {
-			x = z.back(); z.pop_back();
-			comp[x] = low;
-			if (values[x>>1] == -1)
-				values[x>>1] = x&1;
-		} while (x != i);
-		return val[i] = low;
-	}
+  vi val, comp, z; int time = 0;
+  int dfs(int u) {
+    int low = val[u] = ++time, x; z.push_back(u);
+    for(int v : gr[u]) if (!comp[v])
+      low = min(low, val[v] ?: dfs(v));
+    if (low == val[u]) do {
+      x = z.back(); z.pop_back();
+      comp[x] = low;
+      if (values[x>>1] == -1)
+        values[x>>1] = x&1;
+    } while (x != u);
+    return val[u] = low;
+  }
 
 	bool solve() {
 		values.assign(N, -1);
 		val.assign(2*N, 0); comp = val;
 		rep(i,0,2*N) if (!comp[i]) dfs(i);
-		rep(i,0,N) if (comp[2*i] == comp[2*i+1]) return 0;
-		return 1;
+		rep(i,0,N) if (comp[2*i] == comp[2*i+1]) return false;
+		return true;
 	}
 };

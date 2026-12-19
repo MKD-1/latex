@@ -22,16 +22,16 @@
  */
 #pragma once
 
-vi val, z;
+vi val, z; // 注意自环
 vector<vector<pii>> ed;
 int Time;
 template<class F>
 int dfs(int u, int par, F& f) {
   int me = val[u] = ++Time, low = me;
   for (auto [v, e] : ed[u]) if (e != par) {
-    if (val[v]) {
+    if (val[v]) { // 非树边
       low = min(low, val[v]);
-      if (val[v] < me)
+      if (val[v] < me) // 返祖边
         z.push_back(e);
     } else {
       int si = sz(z);
@@ -43,7 +43,7 @@ int dfs(int u, int par, F& f) {
         z.resize(si);
       }
       else if (vlow < me) z.push_back(e);
-      else { /* e is a bridge */ }
+      else { /* e is a bridge */ } // 边双,找桥,删桥,求连通分量
     }
   }
   return low;
