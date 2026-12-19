@@ -2,8 +2,9 @@
  * Author: Simon Lindholm
  * License: CC0
  * Source: Codeforces
- * Description: Given $a[i] = \min_{lo(i) \le k < hi(i)}(f(i, k))$ where the (minimal)
+ * enDescription: Given $a[i] = \min_{lo(i) \le k < hi(i)}(f(i, k))$ where the (minimal)
  * optimal $k$ increases with $i$, computes $a[i]$ for $i = L..R-1$.
+ * Description: 给定 $a[i] = \min_{lo(i) \le k < hi(i)}(f(i, k))$，其中最优的 $k$ 随着 $i$ 的增加而增加，计算 $i = L..R-1$ 的 $a[i]$。
  * Time: O((N + (hi-lo)) \log N)
  * Status: tested on http://codeforces.com/contest/321/problem/E
  */

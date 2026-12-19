@@ -11,9 +11,9 @@
 	\kactlimport{MedianOfMedians.h}
 	\kactlimport{FastKnapsack.h}
 
-% \section{Dynamic programming}
+\section{Dynamic programming}
 % 	\kactlimport{KnuthDP.h}
-% 	\kactlimport{DivideAndConquerDP.h}
+	\kactlimport{DivideAndConquerDP.h}
 
 \section{Debugging tricks}
 	\begin{itemize}
@@ -31,13 +31,21 @@
 
 \section{Optimization tricks}
 % 	\verb@__builtin_ia32_ldmxcsr(40896);@ disables denormals (which make floats 20x slower near their minimum value).
-% 	\subsection{Bit hacks}
-% 		\begin{itemize}
-% 			\item \verb@x & -x@ is the least bit in \texttt{x}.
-% 			\item \verb@for (int x = m; x; ) { --x &= m; ... }@ loops over all subset masks of \texttt{m} (except \texttt{m} itself).
-% 			\item \verb@c = x&-x, r = x+c; (((r^x) >> 2)/c) | r@ is the next number after \texttt{x} with the same number of bits set.
-% 			\item \verb@rep(b,0,K) rep(i,0,(1 << K))@ \\ \verb@  if (i & 1 << b) D[i] += D[i^(1 << b)];@ computes all sums of subsets.
-% 		\end{itemize}
+	\subsection{Bit hacks}
+		\begin{itemize}
+			\item \verb@x & -x@ is the least bit in \texttt{x}.
+			\item \verb@for (int x = m; x; ) { --x &= m; ... }@ loops over all subset masks of \texttt{m} (except \texttt{m} itself).
+			\item \verb@c = x&-x, r = x+c; (((r^x) >> 2)/c) | r@ is the next number after \texttt{x} with the same number of bits set.
+			\item \verb@rep(b,0,K) rep(i,0,(1 << K))@ \\ \verb@  if (i & 1 << b) D[i] += D[i^(1 << b)];@ computes all sums of subsets.
+		\end{itemize}
+		\begin{itemize}
+			\item \verb@x & -x@ 求 \texttt{x} 的最低位1.
+			\item \verb@for (int x = m; x; ) { --x &= m; ... }@ 枚举 \texttt{m} 的真子集 (不包括 \texttt{m} 本身).
+			\item \verb@c = x&-x, r = x+c; (((r^x) >> 2)/c) | r@ 求严格大于 \texttt{x} 且 \texttt{popcount} 相同的最小数.
+			\item \verb@rep(b,0,K) rep(i,0,(1 << K))@ \\ \verb@  if (i & (1 << b)) D[i] += D[i^(1 << b)];@ 计算每个集合的所有子集所对应的初始值之和.
+			\item \verb@1ll<<(__lg(x)+1);@ 求严格大于 \texttt{x} 的最小 $2$ 的幂.
+			\item \verb@1ll<<(__lg(x)+!!(x&(x-1)));@ 求大于等于 \texttt{x} 的最小 $2$ 的幂.
+		\end{itemize}
 % 	\subsection{Pragmas}
 % 		\begin{itemize}
 % 			\item \lstinline{#pragma GCC optimize ("Ofast")} will make GCC auto-vectorize loops and optimizes floating points better.

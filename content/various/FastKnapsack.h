@@ -2,8 +2,10 @@
  * Author: Mårten Wiman
  * License: CC0
  * Source: Pisinger 1999, "Linear Time Algorithms for Knapsack Problems with Bounded Weights"
- * Description: Given N non-negative integer weights w and a non-negative target t,
+ * enDescription: Given N non-negative integer weights w and a non-negative target t,
  * computes the maximum S <= t such that S is the sum of some subset of the weights.
+ * Description: 给定 N 个非负整数重量 w 和非负目标值 t，
+ * 求不超过 t 的最大值 S，使得 S 可以由这些重量的某个子集求和得到。
  * Time: O(N \max(w_i))
  * Status: Tested on kattis:eavesdropperevasion, stress-tested
  */
