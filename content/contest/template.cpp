@@ -12,7 +12,10 @@ using namespace std;
 using ll = long long;
 using pii = pair<int, int>;
 using vi = vector<int>;
+ll nlim = std::numeric_limits<ll>::max();
 ll popcount(ll x) { return __builtin_popcountll(x); }
+ll fl(ll a,ll b){return a/b-(a%b<0);} // 整数/正整数的上下取整
+ll cl(ll a,ll b){return a/b+(a%b>0);}
 void init() {}
 void solve() {}
 signed main() {
