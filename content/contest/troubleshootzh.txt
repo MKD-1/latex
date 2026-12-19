@@ -9,6 +9,7 @@ Pre-submit:
 变量在同个语句内修改与调用引发UB
 (如seg[pos] = Info::merge(val, seg[pos += n];))
 调用大数组是否有加引用符号&
+状态是否有混用
 
 Wrong answer:
 打印解法和调试输出。
