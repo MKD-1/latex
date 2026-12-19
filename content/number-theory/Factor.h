@@ -52,20 +52,41 @@
 #include "MillerRabin.h"
 
 ull pollard(ull n) {
-	ull x = 0, y = 0, t = 30, prd = 2, i = 1, q;
-	auto f = [&](ull x) { return modmul(x, x, n) + i; };
-	while (t++ % 40 || __gcd(prd, n) == 1) {
-		if (x == y) x = ++i, y = f(x);
-		if ((q = modmul(prd, max(x,y) - min(x,y), n))) prd = q;
-		x = f(x), y = f(f(y));
-	}
-	return __gcd(prd, n);
+  ull x = 0, y = 0, t = 30, prd = 2, i = 1, q;
+  auto f = [&](ull x) { return modmul(x, x, n) + i; };
+  while (t++ % 40 || __gcd(prd, n) == 1) {
+    if (x == y) x = ++i, y = f(x);
+    if ((q = modmul(prd, max(x,y) - min(x,y), n))) prd = q;
+    x = f(x), y = f(f(y));
+  }
+  return __gcd(prd, n);
 }
 vector<ull> factor(ull n) {
-	if (n == 1) return {};
-	if (isPrime(n)) return {n};
-	ull x = pollard(n);
-	auto l = factor(x), r = factor(n / x);
-	l.insert(l.end(), all(r));
-	return l;
+  if (n == 1) return {};
+  if (isPrime(n)) return {n};
+  ull x = pollard(n);
+  auto l = factor(x), r = factor(n / x);
+  l.insert(l.end(), all(r));
+  return l;
+}
+
+vi dfactor(vector<ull> v) {  
+  sort(all(v));  
+  vector<pii> cnt;  
+  for (auto&it:v) {  
+    if (cnt.empty()||it!=cnt.back().first)
+      cnt.emplace_back(it,1);  
+    else cnt.back().second++;  
+  }  
+  vi res;  
+  auto dfs = [&](int idx,int cur,auto&&self) {  
+    if (idx==cnt.size()) {res.push_back(cur);return;}  
+    auto [l,r]=cnt[idx];  
+    int val=1;  
+    for (int i=0;i<=r;i++)  
+      self(idx+1,cur*val,self),val*=l;  
+  };  
+  dfs(0,1,dfs);  
+  sort(all(res));  
+  return res;  
 }

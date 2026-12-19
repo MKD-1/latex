@@ -57,7 +57,7 @@ pair<ll, vi> dmst(int n, int r, vector<Edge>& g) {
 				Node* cyc = 0;
 				int end = qi, time = uf.time();
 				do cyc = merge(cyc, heap[w = path[--qi]]);
-				while (uf.join(u, w));
+				while (uf.merge(u, w));
 				u = uf.find(u), heap[u] = cyc, seen[u] = -1;
 				cycs.push_front({u, time, {&Q[qi], &Q[end]}});
 			}
